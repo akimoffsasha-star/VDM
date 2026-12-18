@@ -1,0 +1,35 @@
+/* Друк: A4 landscape, без навігації та інтерактиву */
+@media print {
+  @page { size: A4 landscape; margin: 10mm 8mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #0f172a !important;
+    font-size: 9pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .navbar-custom,
+  .ps-tabbar,
+  .app-footer,
+  .leaflet-control-container,
+  button,
+  select,
+  input,
+  textarea { display: none !important; }
+
+  main, .page-head { padding: 0 !important; max-width: none !important; }
+
+  .card, .kpi-card {
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  table { width: 100% !important; font-size: 8pt !important; }
+  table thead tr { background: #0f2744 !important; color: #fff !important; }
+  tr { break-inside: avoid; }
+}

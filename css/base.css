@@ -1,0 +1,429 @@
+/* ═══════════════════════════════════════════════════════════
+   Ops-Reporting — Modern Business Design System
+   Єдина дизайн-система з PortSecurity: deep navy + refined
+   neutrals, акцент sky-500, Inter. Лише оформлення — логіка
+   застосунку (js/app.js) не залежить від цього файлу.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Core palette */
+  --navy:           #0f2744;
+  --navy-light:     #1a3a5c;
+  --navy-mid:       #243f63;
+  --deep:           #0a1c33;
+  --accent:         #0ea5e9;
+  --accent-hover:   #0284c7;
+  --accent-soft:    rgba(14, 165, 233, 0.12);
+
+  /* Semantic */
+  --success:        #059669;
+  --warning:        #d97706;
+  --danger:         #dc2626;
+  --info:           #0284c7;
+
+  /* Surfaces */
+  --bg-body:        #f0f4f8;
+  --bg-card:        #ffffff;
+  --bg-muted:       #f8fafc;
+  --border:         #e2e8f0;
+  --border-subtle:  rgba(226, 232, 240, 0.7);
+
+  /* Text */
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #64748b;
+  --text-inverse:   #f1f5f9;
+
+  /* Elevation */
+  --shadow-xs:      0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm:      0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md:      0 4px 12px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg:      0 12px 28px rgba(15, 23, 42, 0.1), 0 4px 8px rgba(15, 23, 42, 0.05);
+
+  /* Radius */
+  --radius-sm:      6px;
+  --radius-md:      10px;
+  --radius-lg:      14px;
+  --radius-xl:      18px;
+
+  /* Motion */
+  --ease:           0.18s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Aliases, які використовує застосунок (JS / Tailwind-класи) */
+  --bg:             var(--bg-body);
+  --card:           var(--bg-card);
+  --text:           var(--text-primary);
+  --muted:          var(--text-muted);
+  --bd:             var(--border);
+  --gold:           var(--accent);
+  --sea:            var(--accent);
+
+  --fs: 1;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+html { font-size: calc(16px * var(--fs, 1)); scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-body);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display { font-family: "Inter", system-ui, sans-serif; letter-spacing: -0.01em; }
+.font-mono, .tabular-nums { font-variant-numeric: tabular-nums; }
+.font-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* ── Navbar ──────────────────────────────────────────────── */
+.navbar-custom {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 55%, var(--navy-mid) 100%);
+  box-shadow: 0 2px 16px rgba(15, 39, 68, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.navbar-custom .nav-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0.55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+
+.nav-brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+
+.nav-brand__icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.nav-eyebrow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar-title-text {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-pill,
+#roleTag:not(:empty) {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+#roleTag:empty { display: none; }
+.nav-pill--wide { display: none; }
+@media (min-width: 1700px) { .nav-pill--wide { display: inline-block; } }
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.nav-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  color: rgba(226, 232, 240, 0.85);
+  font-variant-numeric: tabular-nums;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.nav-clock b { color: #fff; font-weight: 600; letter-spacing: 0.02em; }
+
+/* Кнопки навбара (відповідник btn-outline-light / btn-light / btn-info) */
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #e2e8f0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease);
+}
+
+.btn-nav:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+.btn-nav--light { background: #fff; color: var(--navy); font-weight: 600; border-color: transparent; box-shadow: var(--shadow-xs); }
+.btn-nav--light:hover { background: #f1f5f9; color: var(--navy); border-color: transparent; }
+.btn-nav--accent { background: var(--accent); color: #fff; font-weight: 600; border-color: transparent; box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35); }
+.btn-nav--accent:hover { background: var(--accent-hover); color: #fff; border-color: transparent; box-shadow: 0 3px 12px rgba(14, 165, 233, 0.45); }
+
+/* Сегмент-групи (тема, розмір шрифту) */
+.nav-segment {
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.nav-segment button {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease);
+}
+
+.nav-segment button + button { border-left: 1px solid rgba(255, 255, 255, 0.12); }
+.nav-segment button:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.nav-segment button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35); }
+
+/* ── Page head (колишній «hero») ─────────────────────────── */
+.page-head { padding: 1.4rem 0 0.4rem; }
+
+.page-head__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 0.22rem 0.75rem;
+}
+
+.page-head h1 {
+  margin: 0.55rem 0 0.2rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.page-head p { margin: 0; max-width: 46rem; font-size: 0.84rem; color: var(--text-secondary); }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--ease), border-color var(--ease);
+}
+
+.card:hover { box-shadow: var(--shadow-md); }
+.card-click { cursor: pointer; }
+.card-click:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+
+/* ── Tabs (аналог .nav-tabs PortSecurity) ────────────────── */
+.ps-tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.ps-tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+
+.ps-tab {
+  position: relative;
+  margin-bottom: -2px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease), background var(--ease);
+}
+
+.ps-tab:hover { color: var(--navy); background: rgba(15, 39, 68, 0.04); }
+.ps-tab.is-active { color: var(--navy); font-weight: 600; border-bottom-color: var(--accent); background: transparent; }
+
+.ps-tabbar > :last-child { padding-bottom: 0.45rem; }
+
+/* ── Buttons у тілі сторінки ─────────────────────────────── */
+.btn-ps {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--navy);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--ease);
+}
+
+.btn-ps:hover { border-color: var(--navy); background: var(--bg-muted); }
+.btn-ps--sm { padding: 0.25rem 0.6rem; font-size: 0.75rem; }
+
+/* Основні кнопки застосунку (Tailwind-класи bg-[#0f2744] / bg-[#0284c7]) */
+button.bg-\[\#0f2744\],
+a.bg-\[\#0f2744\] {
+  background-color: var(--navy) !important;
+  border-radius: var(--radius-sm);
+  transition: background var(--ease), box-shadow var(--ease);
+}
+
+button.bg-\[\#0f2744\]:hover,
+a.bg-\[\#0f2744\]:hover { background-color: var(--navy-light) !important; box-shadow: var(--shadow-sm); }
+
+button.bg-\[\#0284c7\] { background-color: var(--accent) !important; border-radius: var(--radius-sm); transition: background var(--ease); }
+button.bg-\[\#0284c7\]:hover { background-color: var(--accent-hover) !important; }
+
+.hover\:bg-\[\#12355b\]:hover { background-color: var(--navy-light) !important; }
+
+/* Кнопки вибору (карти-кнопки з .card) */
+button.card { text-align: left; }
+
+/* ── Tables ──────────────────────────────────────────────── */
+table { border-collapse: collapse; }
+
+table thead tr,
+thead.bg-slate-100,
+thead.sticky {
+  background: var(--navy) !important;
+  color: #f8fafc !important;
+}
+
+table thead th {
+  font-weight: 550 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border-bottom: none !important;
+  color: inherit !important;
+}
+
+table tbody tr { transition: background var(--ease); }
+table tbody tr:hover { background: rgba(14, 165, 233, 0.05); }
+table tbody td { border-color: var(--border); vertical-align: middle; }
+
+.overflow-x-auto,
+.overflow-auto { scrollbar-width: thin; scrollbar-color: #cbd5e1 #f1f5f9; }
+
+.overflow-x-auto::-webkit-scrollbar,
+.overflow-auto::-webkit-scrollbar { width: 8px; height: 8px; }
+.overflow-x-auto::-webkit-scrollbar-track,
+.overflow-auto::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+.overflow-x-auto::-webkit-scrollbar-thumb,
+.overflow-auto::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.overflow-x-auto::-webkit-scrollbar-thumb:hover,
+.overflow-auto::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Forms ───────────────────────────────────────────────── */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 0.875rem;
+  border-color: var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.18) !important;
+  outline: none;
+}
+
+/* ── Badges / pills ──────────────────────────────────────── */
+.rounded-full { font-weight: 600; }
+
+/* ── Accent colour harmony (колишнє золото → акцент) ──────── */
+.text-\[\#0284c7\] { color: var(--accent-hover) !important; }
+.bg-\[\#0f2744\] .text-\[\#0284c7\] { color: #7dd3fc !important; }
+.text-\[\#0f2744\] { color: var(--navy); }
+.border-\[\#0ea5e9\] { border-color: var(--accent) !important; }
+
+/* ── Footer ──────────────────────────────────────────────── */
+.app-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: #94a3b8;
+  font-size: 0.74rem;
+  padding: 8px 18px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -2px 12px rgba(15, 39, 68, 0.15);
+}
+
+/* ── Accessibility ───────────────────────────────────────── */
+.btn-nav:focus-visible,
+.btn-ps:focus-visible,
+.kpi-card:focus-visible,
+.ps-tab:focus-visible,
+.nav-segment button:focus-visible,
+.card-click:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ── Mobile ──────────────────────────────────────────────── */
+@media (max-width: 1200px) { .navbar-title-text { font-size: 0.85rem; } }
+
+@media (max-width: 767.98px) {
+  .navbar-custom .nav-inner { padding: 0.5rem 1rem; }
+  .app-footer { position: static; }
+  .ps-tab { padding: 0.6rem 0.75rem; font-size: 0.8rem; }
+  .nav-clock { display: none; }
+  .ps-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .ps-tabs::-webkit-scrollbar { display: none; }
+}

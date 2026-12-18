@@ -1,0 +1,10 @@
+{
+  "name": "ops-reporting",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Система оперативної звітності МПРС та АМПУ (дизайн-система PortSecurity)",
+  "scripts": {
+    "test": "node tests/structure.test.js",
+    "start": "npx --yes serve ."
+  }
+}
